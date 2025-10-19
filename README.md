@@ -174,4 +174,4 @@ git push -u origin main
 ---
 
 ## 🙌 Credits
-Built with ❤️ for clean, auditable, and secure access enablement. No real org details are included.
+Built for clean, auditable, and secure access enablement. No real org details are included.
