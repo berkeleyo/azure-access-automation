@@ -20,7 +20,7 @@
 
 ---
 
-## 🧩 Architecture (high-level)
+## 🧩 Architecture 
 
 ```mermaid
 sequenceDiagram
