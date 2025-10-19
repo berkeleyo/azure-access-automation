@@ -1,0 +1,20 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Node/VSCode temp (in case)
+node_modules/
+.vscode/
+*.code-workspace
+
+# Python caches (if any)
+__pycache__/
+*.pyc
+
+# Packages and archives
+*.zip
+*.tar.gz
+
+# Flow exports or screenshots you generate locally
+exports/
+screenshots/

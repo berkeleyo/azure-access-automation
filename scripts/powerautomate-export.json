@@ -1,0 +1,71 @@
+{
+  "info": {
+    "title": "OutsideCountryAccess-Flow (template)",
+    "description": "Structure-only export. Replace connections and IDs in your environment.",
+    "version": "1.0.0",
+    "redacted": true
+  },
+  "triggers": [
+    {
+      "type": "Forms.NewResponse",
+      "parameters": {
+        "formId": "<FORM_ID>"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "type": "Forms.GetResponseDetails",
+      "parameters": {
+        "formId": "<FORM_ID>",
+        "responseId": "@{triggerBody().responseId}"
+      }
+    },
+    {
+      "type": "SharePoint.CreateItem",
+      "parameters": {
+        "siteUrl": "<SITE_URL>",
+        "listName": "<LIST_NAME>",
+        "fields": "RequesterUPN,ManagerUPN,DateFrom,DateTo,Reason"
+      }
+    },
+    {
+      "type": "Approvals.StartAndWait",
+      "parameters": {
+        "to": "@{items('ManagerUPN')}",
+        "title": "Outside-country access approval"
+      }
+    },
+    {
+      "type": "Condition",
+      "parameters": {
+        "expression": "@equals(outputs('Approvals').outcome,'Approve')"
+      },
+      "ifTrue": [
+        {
+          "type": "Graph.AddToGroup",
+          "parameters": {
+            "groupId": "<GROUP_OBJECT_ID>",
+            "userPrincipalName": "@{items('RequesterUPN')}"
+          }
+        },
+        {
+          "type": "SharePoint.UpdateItem",
+          "parameters": {
+            "Status": "Approved",
+            "GroupAction": "Add"
+          }
+        }
+      ],
+      "ifFalse": [
+        {
+          "type": "SharePoint.UpdateItem",
+          "parameters": {
+            "Status": "Rejected",
+            "GroupAction": "None"
+          }
+        }
+      ]
+    }
+  ]
+}
