@@ -1,26 +1,25 @@
-# 🌍 Azure Outside-Country Access — Forms → SharePoint → Power Automate → Entra ID
+# Azure Outside-Country Access — Forms → SharePoint → Power Automate → Entra ID
 
 [![Redaction Status](https://img.shields.io/badge/Redaction-Verified-green)](#-redaction--security)
-[![Secrets](https://img.shields.io/badge/Secrets-None-blue)](#-redaction--security)
 
 > **Security note:** This repository contains **no tenant names, IPs, usernames, or secrets**. All sensitive values are replaced with placeholders like `<TENANT_NAME>`, `<GROUP_OBJECT_ID>`, `<SITE_URL>`, and `<LIST_NAME>`.
 
 
-> Clean, production-ready repo documenting a real-world pattern to grant **approved** users access to Azure from outside a country (e.g., UK) via a governed workflow:
+> Reference workflow for granting approved users access to Azure from outside a country through Microsoft Forms, SharePoint, Power Automate, Entra ID groups, and Conditional Access:
 > **Microsoft Forms → SharePoint List → Power Automate → Entra ID Group → Conditional Access**.  
-> ⚠️ All content is **redacted**. Replace placeholders like `<TENANT_NAME>` and `<GROUP_OBJECT_ID>` in your environment.
+> All content is **redacted**. Replace placeholders like `<TENANT_NAME>` and `<GROUP_OBJECT_ID>` in your environment.
 
 ---
 
-## ✨ What you get
+## What you get
 - End-to-end docs and runbook for building and operating the workflow
 - Minimal scripts for discovery and group updates (PowerShell)
-- ✅ Cutover, verification, and rollback steps
-- 🧹 No secrets, no tenant names, no IPs — fully generic
+- Cutover, verification, and rollback steps
+- No secrets, no tenant names, no IPs — fully generic
 
 ---
 
-## 🧩 Architecture 
+## Architecture 
 
 ```mermaid
 sequenceDiagram
@@ -49,7 +48,7 @@ sequenceDiagram
 
 ---
 
-## 🗺️ Migration Stages
+## Migration Stages
 **Discovery → Build → Cutover → Verification → Rollback**
 
 1. **Discovery** 🔎
@@ -83,7 +82,7 @@ sequenceDiagram
 
 ---
 
-## 🏁 Quickstart
+## Quickstart
 
 ### Prereqs
 - Azure AD / Entra ID admin with **Group Administrator** (or scoped) permissions
@@ -120,7 +119,7 @@ sequenceDiagram
 
 ---
 
-## 🧪 Testing
+## Testing
 - Submit a form as a test user (not an admin).
 - Approve the request.
 - Verify the Entra group membership and **automatic removal** when `DateTo` passes.
@@ -128,14 +127,14 @@ sequenceDiagram
 
 ---
 
-## 🛡️ Redaction & Security
+## Redaction & Security
 - This repo contains **no secrets**. Never commit tenant IDs, public IPs, or internal URLs.
 - Replace placeholders like `<TENANT_NAME>`, `<SITE_URL>`, `<LIST_NAME>`, and `<GROUP_OBJECT_ID>`.
 - Use least-privilege app permissions if you automate via Graph.
 
 ---
 
-## 📂 Repository Layout
+## Repository Layout
 ```
 .
 ├── README.md
@@ -154,7 +153,7 @@ sequenceDiagram
 
 ---
 
-## ⤴️ Versioning & Git
+## Versioning & Git
 ```bash
 git init
 git add .
@@ -166,12 +165,12 @@ git push -u origin main
 
 ---
 
-## 🧹 Troubleshooting
+## Troubleshooting
 - Ensure your flow **owner** has permission to add/remove members in Entra ID.
 - If approvals fail, check **Power Automate connections** and mailbox rules.
 - If group changes don’t reflect in sign-ins, allow for **Conditional Access policy propagation** and sign-out/in.
 
 ---
 
-## 🙌 Credits
+## Credits
 Built for clean, auditable, and secure access enablement. No real org details are included.
