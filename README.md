@@ -1,7 +1,7 @@
 # Azure Outside-Country Access — Forms → SharePoint → Power Automate → Entra ID
 
 [![Redaction Status](https://img.shields.io/badge/Redaction-Verified-green)](#-redaction--security)
-[
+
 > **Security note:** This repository contains **no tenant names, IPs, usernames, or secrets**. All sensitive values are replaced with placeholders like `<TENANT_NAME>`, `<GROUP_OBJECT_ID>`, `<SITE_URL>`, and `<LIST_NAME>`.
 
 
